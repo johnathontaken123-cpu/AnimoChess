@@ -432,3 +432,160 @@ footer span {
     font-size: 0.45rem;
   }
 }
+
+/* === ANIME CHESS: ABILITIES, EFFECTS & CHARACTER PANELS === */
+
+#reserve {
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-color: #7545a0 #100b19;
+}
+
+.reserve-item {
+  border-color: #4b3065;
+  transition: border-color .2s, transform .2s, background .2s;
+}
+
+.reserve-item:hover {
+  border-color: #c084fc;
+  background: #21142f;
+  transform: translateX(3px);
+}
+
+.reserve-item button {
+  white-space: nowrap;
+}
+
+#selectedInfo {
+  margin-bottom: 14px;
+}
+
+#abilityButton {
+  min-height: 44px;
+  background: linear-gradient(120deg, #a855f7, #6d28d9, #a855f7);
+  background-size: 200% 200%;
+  box-shadow: 0 0 18px #a855f733;
+  animation: ability-glow 3s ease infinite;
+}
+
+#abilityButton:not(:disabled):hover {
+  box-shadow: 0 0 25px #c084fc88;
+}
+
+#abilityInfo {
+  padding: 12px;
+  border: 1px solid #4a3063;
+  border-radius: 10px;
+  background: #0d0915;
+  line-height: 1.65;
+}
+
+.cooldown {
+  display: inline-block;
+  margin-top: 7px;
+  color: #f5c96a;
+  font-size: .8rem;
+  font-weight: 800;
+}
+
+.square {
+  overflow: hidden;
+}
+
+.square.selected {
+  animation: selection-pulse 1s ease-in-out infinite;
+}
+
+.square.deploy-target {
+  box-shadow: inset 0 0 0 3px #6dffb2;
+  animation: deploy-pulse 1s ease-in-out infinite alternate;
+}
+
+.square.shielded {
+  box-shadow: inset 0 0 0 3px #71caff, inset 0 0 18px #71caff77;
+}
+
+.piece {
+  position: relative;
+  z-index: 2;
+  transition: transform .15s ease, filter .15s ease;
+}
+
+.square:hover .piece {
+  transform: scale(1.08);
+}
+
+.piece.anime {
+  font-size: clamp(1rem, 3.5vw, 2.6rem);
+  animation: anime-enter .35s ease-out;
+  filter: drop-shadow(0 0 5px #ffcf80aa);
+}
+
+.tile-effect {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(1.4rem, 4vw, 3rem);
+  pointer-events: none;
+  animation: effect-burst .7s ease-out forwards;
+}
+
+.tile-effect.explosion {
+  background: radial-gradient(circle, #ff9d00dd, #ff315c88, transparent 75%);
+}
+
+.tile-effect.freeze {
+  background: radial-gradient(circle, #9deaffcc, #439bff77, transparent 75%);
+}
+
+.tile-effect.shield {
+  background: radial-gradient(circle, #75e8ff88, #7b61ff66, transparent 75%);
+}
+
+.tile-effect.burst {
+  background: radial-gradient(circle, #fff3a5bb, #c084fc77, transparent 75%);
+}
+
+.coordinate-file {
+  top: auto !important;
+  left: auto !important;
+  right: 3px;
+  bottom: 2px;
+}
+
+@keyframes ability-glow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes selection-pulse {
+  0%, 100% { box-shadow: inset 0 0 0 3px #ffe17a; }
+  50% { box-shadow: inset 0 0 0 5px #fff0ad; }
+}
+
+@keyframes deploy-pulse {
+  from { box-shadow: inset 0 0 0 2px #6dffb2; }
+  to { box-shadow: inset 0 0 0 5px #b6ffda; }
+}
+
+@keyframes anime-enter {
+  from { opacity: 0; transform: scale(.3) rotate(-12deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes effect-burst {
+  0% { opacity: 0; transform: scale(.2); }
+  35% { opacity: 1; transform: scale(1.3); }
+  100% { opacity: 0; transform: scale(1.8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
