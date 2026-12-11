@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b1b">
+  <title>Anime Chess</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="game">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ANIME STRATEGY PROJECT</p>
+        <h1>ANIME <span>CHESS</span></h1>
+        <p class="subtitle">Build your team. Control the battlefield.</p>
+      </div>
+      <div id="status" class="status">Preparing battlefield...</div>
+    </header>
+
+    <main class="layout">
+      <section class="battlefield panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">TACTICAL ARENA</p>
+            <h2>Battlefield</h2>
+          </div>
+          <span class="board-size">10 × 10</span>
+        </div>
+
+        <div class="team-label white-label">WHITE TEAM</div>
+        <div id="board" aria-label="Anime Chess game board"></div>
+        <div class="team-label black-label">BLACK TEAM</div>
+        <p id="message" class="message" aria-live="polite">
+          Loading your game...
+        </p>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel score-panel">
+          <h2>Battle Score</h2>
+          <div class="score-row">
+            <span>♔ White</span>
+            <strong id="whiteScore">0</strong>
+          </div>
+          <div class="score-row">
+            <span>♚ Black</span>
+            <strong id="blackScore">0</strong>
+          </div>
+        </section>
+
+        <section class="panel">
+          <p class="eyebrow">CURRENT SELECTION</p>
+          <h2 id="selectedName">No piece selected</h2>
+          <p id="selectedInfo">Select a piece on the battlefield.</p>
+          <button id="abilityButton" disabled>Use Ability</button>
+          <p id="abilityInfo" class="muted">
+            Character abilities will appear here.
+          </p>
+        </section>
+
+        <section class="panel">
+          <p class="eyebrow">RECRUIT & DEPLOY</p>
+          <h2>Anime Reserve</h2>
+          <p class="muted">
+            Recruit characters with points earned from captures.
+            Recruiting and deployment use your turn.
+          </p>
+          <div id="reserve"></div>
+        </section>
+
+        <section class="controls">
+          <button id="cancelDeploy" class="secondary">
+            Cancel Deployment
+          </button>
+          <button id="restart" class="danger">
+            Restart Game
+          </button>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      ANIME CHESS <span>•</span> PROTOTYPE
+    </footer>
+  </div>
+</body>
+</html>
